@@ -1,0 +1,263 @@
+<app-navbar></app-navbar>
+
+<section id="home" class="hero-section">
+  <div class="hero-content fade-in">
+    <div class="hero-text">
+      <h1 class="hero-title">
+        <span class="greeting">Hola, soy</span>
+        <span class="name">{{ portfolioData.personalInfo.name }}</span>
+      </h1>
+      <h2 class="hero-subtitle">{{ portfolioData.personalInfo.title }}</h2>
+      <p class="hero-description">{{ portfolioData.personalInfo.bio }}</p>
+      <div class="hero-buttons">
+        <a href="#projects" (click)="scrollToSection('projects'); $event.preventDefault()" class="btn btn-primary">
+          Ver Proyectos
+        </a>
+        <a href="#contact" (click)="scrollToSection('contact'); $event.preventDefault()" class="btn btn-secondary">
+          Contactar
+        </a>
+      </div>
+      <div class="hero-social">
+        <a *ngFor="let link of portfolioData.socialLinks" 
+           [href]="link.url" 
+           target="_blank" 
+           rel="noopener"
+           class="social-icon"
+           [attr.aria-label]="link.name">
+          <svg *ngIf="link.icon === 'github'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+          <svg *ngIf="link.icon === 'linkedin'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          <svg *ngIf="link.icon === 'email'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="avatar-container">
+        <img 
+          src="../../../assets/images/profile.jpg" 
+          [alt]="portfolioData.personalInfo.name"
+          class="avatar-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="avatar-placeholder" style="display: none;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="mouse">
+      <div class="wheel"></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about-section">
+  <div class="container">
+    <h2 class="section-title fade-in">Sobre Mí</h2>
+    <div class="about-content fade-in">
+      <div class="about-text">
+        <p>{{ portfolioData.personalInfo.bio }}</p>
+        <div class="about-info">
+          <div class="info-item">
+            <strong>Email:</strong>
+            <a [href]="'mailto:' + portfolioData.personalInfo.email">{{ portfolioData.personalInfo.email }}</a>
+          </div>
+          <div class="info-item">
+            <strong>Ubicación:</strong>
+            <span>{{ portfolioData.personalInfo.location }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="portfolioData.experience && portfolioData.experience.length > 0" class="experience-section fade-in">
+      <h3 class="subsection-title">Experiencia</h3>
+      <div class="experience-timeline">
+        <div *ngFor="let exp of portfolioData.experience" class="experience-item">
+          <div class="experience-header">
+            <h4>{{ exp.position }}</h4>
+            <span class="company">{{ exp.company }}</span>
+            <span class="period">{{ exp.period }}</span>
+          </div>
+          <ul class="experience-description">
+            <li *ngFor="let desc of exp.description">{{ desc }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills-section">
+  <div class="container">
+    <h2 class="section-title fade-in">Habilidades</h2>
+    <div class="skills-grid fade-in">
+      <div class="skill-category" *ngFor="let category of ['frontend', 'backend', 'tools']">
+        <h3 class="category-title">{{ category === 'frontend' ? 'Frontend' : category === 'backend' ? 'Backend' : 'Herramientas' }}</h3>
+        <div class="skills-list">
+          <app-skill-badge 
+            *ngFor="let skill of getSkillsByCategory(category)" 
+            [skillName]="skill.name" 
+            [level]="skill.level">
+          </app-skill-badge>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tech-stack" class="tech-stack-section">
+  <div class="container">
+    <h2 class="section-title fade-in">Tech Stack</h2>
+    <p class="section-subtitle fade-in">Lenguajes y herramientas que utilizo</p>
+    
+    <div class="tech-categories fade-in">
+      <div class="tech-category" *ngFor="let category of ['frontend', 'backend', 'database', 'tools']">
+        <h3 class="tech-category-title">
+          {{ category === 'frontend' ? 'Frontend' : category === 'backend' ? 'Backend' : category === 'database' ? 'Databases' : 'Tools & Others' }}
+        </h3>
+        <div class="tech-badges">
+          <div 
+            *ngFor="let tech of getTechnologiesByCategory(category)" 
+            class="tech-badge"
+            [style.background-color]="tech.color + '15'"
+            [style.border-color]="tech.color + '40'">
+            <img 
+              *ngIf="tech.icon" 
+              [src]="tech.icon" 
+              [alt]="tech.name + ' logo'" 
+              class="tech-icon"
+              onerror="this.style.display='none'">
+            <!--
+            <ng-container [ngSwitch]="tech.icon">
+              <svg *ngSwitchCase="'react'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                <ellipse cx="12" cy="12" rx="11" ry="4.2" fill="none" stroke="currentColor" stroke-width="1"/>
+                <ellipse cx="12" cy="12" rx="11" ry="4.2" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(60 12 12)"/>
+                <ellipse cx="12" cy="12" rx="11" ry="4.2" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(-60 12 12)"/>
+              </svg>
+              <svg *ngSwitchCase="'angular'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <path d="M9.962 0l-2.162 5.326L0 5.316l5.382 3.87L3.09 15.5 9.962 12.04 16.836 15.5l-2.293-6.313L20 5.316l-7.8.01z"/>
+              </svg>
+              <svg *ngSwitchCase="'ionic'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 20c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+              <svg *ngSwitchCase="'flutter'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <path d="M14.314 0L2.3 12 6.168 15.868l8.146-8.146L14.314 0zM17.686 0L5.672 12l3.868 3.868L17.686 7.722V0zM11.314 24l12.014-12L19.46 8.132l-8.146 8.146L11.314 24zM7.942 24L-4.072 12l-3.868-3.868L6.3 16.278V24z"/>
+              </svg>
+              <svg *ngSwitchCase="'java'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <path d="M8.851 18.56s-.817.537.596.786c1.753.537 3.014.537 4.936-.179 0 0 .537.358 1.075.179-2.551 2.013-8.404-.179-6.607-.786zm-.18-1.075s-1.075.716.358 1.075c1.433.537 3.371.895 5.853.179 0 0 .358.179.716.358-3.192 1.969-9.046.537-6.927-1.612zm11.177 3.55s.716.537-.537 1.075c-2.193 1.075-6.25 1.433-9.304.537.716.716 2.551.716 4.031.537 2.013-.179 4.387-.537 5.688-1.254-.358 0-.537-.179-.878-.895zm-9.125 2.51s1.254 1.075-.179 1.792c-2.73.895-7.34.537-9.84-.179 1.075.716 3.55.895 5.313.716 2.013-.179 3.729-.537 4.686-2.329zm6.607-1.254s.817.537-.358 1.075c-2.013.895-5.492 1.254-8.188.537.537.537 1.792.716 3.192.716 1.612 0 3.729-.358 5.354-2.328zm-12.5-1.433s-1.433 1.433.537 2.151c2.868 1.075 7.34 1.433 10.216.358 0 0 .358.179.716.358-3.55 1.612-11.468 1.075-11.468-2.867zm22.075 2.868s.716.537-.179 1.075c-1.612.895-4.387 1.254-6.607 1.254h-1.433c.716.358 2.013.537 3.371.537 2.551 0 4.686-.537 4.848-2.866zm1.075-1.254s.895 1.075-.179 1.612c-1.254.537-2.868.895-4.686.895-.537 0-1.075 0-1.433-.179 1.254.179 2.868.179 4.031 0 1.254-.179 2.013-.537 2.267-2.328zm-1.433-6.25c-1.612 5.492-5.492 9.304-9.125 11.646-1.254.716-2.868 1.433-4.031 1.612-.537.179-.895.179-1.254.179.358-.179.716-.358 1.075-.537 1.254-.537 2.868-1.254 3.729-1.792 3.729-2.013 6.607-5.135 7.884-9.125.358-1.254.537-2.551.537-3.55 0-.537 0-1.075-.179-1.433.537-.179 1.075-.179 1.612-.179z"/>
+              </svg>
+              <svg *ngSwitchCase="'spring'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <path d="M21.616 8.405c-.09-.09-.18-.18-.27-.27-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54-.54-.18-.18-.36-.36-.54.54z"/>
+              </svg>
+              <svg *ngSwitchCase="'typescript'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <rect width="24" height="24" rx="4" fill="currentColor" opacity="0.1"/>
+                <path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 4.115 4.115 0 0 1-1.4-.493v-2.63a5.387 5.387 0 0 0 3.223 1.056c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 6.416 6.416 0 0 0-1.01-.436c-.412-.15-.872-.357-1.38-.62a5.76 5.76 0 0 1-1.226-.966 2.705 2.705 0 0 1-.493-1.053c-.06-.41-.09-.856-.09-1.337 0-.657.13-1.21.39-1.656.26-.448.63-.807 1.11-1.08a4.494 4.494 0 0 1 1.68-.493 7.536 7.536 0 0 1 2.006-.134zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/>
+              </svg>
+              <svg *ngSwitchCase="'nestjs'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <path d="M12 0L2.4 6v12L12 24l9.6-6V6L12 0zm0 2.18l7.2 4.5v9l-7.2 4.5-7.2-4.5v-9L12 2.18zM9.6 7.5v9l7.2 4.5v-9l-7.2-4.5z"/>
+              </svg>
+              <svg *ngSwitchCase="'postgresql'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <path d="M23.559 11.419c.167-.29.388-.558.612-.819 1.703-1.999 3.868-3.54 6.18-4.903.28-.165.56-.33.84-.48.28-.15.56-.29.84-.42.28-.13.56-.25.84-.36.28-.11.56-.21.83-.3.28-.09.55-.16.82-.23.27-.07.54-.13.81-.18.27-.05.54-.09.81-.12.27-.03.54-.05.81-.06.27-.01.54-.01.81 0 .27.01.54.03.81.06.27.03.54.07.81.12.27.05.54.11.81.18.27.07.55.14.82.23.28.09.55.19.83.3.28.11.56.23.84.36.28.13.56.27.84.42.28.15.56.31.84.48 2.312 1.363 4.477 2.904 6.18 4.903.224.261.445.529.612.819.167.29.28.6.34.92.06.32.07.65.02.98-.05.33-.15.65-.31.95-.16.3-.37.58-.62.82-1.703 1.999-3.868 3.54-6.18 4.903-.28.165-.56.33-.84.48-.28.15-.56.29-.84.42-.28.13-.56.25-.84.36-.28.11-.56.21-.83.3-.28.09-.55.16-.82.23-.27.07-.54.13-.81.18-.27.05-.54.09-.81.12-.27.03-.54.05-.81.06-.27.01-.54.01-.81 0-.27-.01-.54-.03-.81-.06-.27-.03-.54-.07-.81-.12-.27-.05-.54-.11-.81-.18-.27-.07-.55-.14-.82-.23-.28-.09-.55-.19-.83-.3-.28-.11-.56-.23-.84-.36-.28-.13-.56-.27-.84-.42-.28-.15-.56-.31-.84-.48-2.312-1.363-4.477-2.904-6.18-4.903-.224-.261-.445-.529-.612-.819-.167-.29-.28-.6-.34-.92-.06-.32-.07-.65-.02-.98.05-.33.15-.65.31-.95.16-.3.37-.58.62-.82z"/>
+                <text x="12" y="16" font-size="10" font-weight="bold" text-anchor="middle" fill="white">SQL</text>
+              </svg>
+              <svg *ngSwitchCase="'oracle'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <circle cx="8" cy="12" r="2"/>
+                <circle cx="16" cy="12" r="2"/>
+                <path d="M8 10 L16 14 M16 10 L8 14" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <svg *ngSwitchCase="'supabase'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <path d="M21.362 9.354H12V.396a.396.396 0 0 0-.716-.233L2.203 12.424l-.401.562a1.04 1.04 0 0 0 .836 1.659H12v8.959a.396.396 0 0 0 .716.233l9.081-12.261.401-.562a1.04 1.04 0 0 0-.836-1.66z"/>
+              </svg>
+              <svg *ngSwitchCase="'git'" class="tech-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" [style.fill]="tech.color">
+                <path d="M23.546 10.93L13.067.452a1.544 1.544 0 0 0-2.183 0L.452 10.93a1.544 1.544 0 0 0 0 2.183l10.479 10.478a1.544 1.544 0 0 0 2.183 0l10.432-10.432a1.544 1.544 0 0 0 0-2.229zM8.904 19.19l-1.356-1.356 4.319-4.319-4.319-4.319 1.356-1.356 4.319 4.319 4.284-4.284 1.356 1.356-4.284 4.284 4.284 4.284-1.356 1.356-4.284-4.284-4.319 4.319z"/>
+              </svg>
+            </ng-container>
+            -->
+            <span class="tech-badge-name" [style.color]="tech.color">{{ tech.name }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects-section">
+  <div class="container">
+    <h2 class="section-title fade-in">Proyectos</h2>
+    
+    <div *ngIf="featuredProjects.length > 0" class="featured-projects fade-in">
+      <h3 class="subsection-title">Proyectos Destacados</h3>
+      <div class="projects-grid">
+        <app-project-card *ngFor="let project of featuredProjects" [project]="project"></app-project-card>
+      </div>
+    </div>
+
+    <div *ngIf="otherProjects.length > 0" class="other-projects fade-in">
+      <h3 class="subsection-title">Otros Proyectos</h3>
+      <div class="projects-grid">
+        <app-project-card *ngFor="let project of otherProjects" [project]="project"></app-project-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="container">
+    <h2 class="section-title fade-in">Contacto</h2>
+    <div class="contact-content fade-in">
+      <p class="contact-description">
+        ¿Tienes un proyecto en mente? Me encantaría escucharlo. 
+        Estoy siempre abierto a discutir nuevas oportunidades y proyectos interesantes.
+      </p>
+      <div class="contact-methods">
+        <a [href]="'mailto:' + portfolioData.personalInfo.email" class="contact-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <h3>Email</h3>
+          <p>{{ portfolioData.personalInfo.email }}</p>
+        </a>
+        <div class="contact-social">
+          <a *ngFor="let link of portfolioData.socialLinks" 
+             [href]="link.url" 
+             target="_blank" 
+             rel="noopener"
+             class="social-link-card"
+             [attr.aria-label]="link.name">
+            <svg *ngIf="link.icon === 'github'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            <svg *ngIf="link.icon === 'linkedin'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            <svg *ngIf="link.icon === 'twitter'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+            </svg>
+            <span>{{ link.name }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; {{ currentYear }} {{ portfolioData.personalInfo.name }}. Todos los derechos reservados.</p>
+  </div>
+</footer>
+

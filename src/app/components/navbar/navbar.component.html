@@ -1,0 +1,25 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <a href="#home" (click)="scrollToSection('home'); $event.preventDefault()">
+        <span class="brand-text">Bienvenido</span>
+      </a>
+    </div>
+    
+    <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
+      <span [class.active]="isMenuOpen"></span>
+      <span [class.active]="isMenuOpen"></span>
+      <span [class.active]="isMenuOpen"></span>
+    </button>
+
+    <ul class="navbar-menu" [class.active]="isMenuOpen">
+      <li><a href="#home" (click)="scrollToSection('home'); $event.preventDefault()">Inicio</a></li>
+      <li><a href="#about" (click)="scrollToSection('about'); $event.preventDefault()">Sobre Mí</a></li>
+      <li><a href="#skills" (click)="scrollToSection('skills'); $event.preventDefault()">Habilidades</a></li>
+      <li><a href="#tech-stack" (click)="scrollToSection('tech-stack'); $event.preventDefault()">Tech Stack</a></li>
+      <li><a href="#projects" (click)="scrollToSection('projects'); $event.preventDefault()">Proyectos</a></li>
+      <li><a href="#contact" (click)="scrollToSection('contact'); $event.preventDefault()">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
